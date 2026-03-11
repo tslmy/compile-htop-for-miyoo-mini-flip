@@ -43,7 +43,7 @@ CMD ["/build/build.sh"]
 
 where `foo-1.2.3` is a folder containing the source code. When building from a container, it's a good practice to copy the source code folder into the image, rather than attaching it as a volume. This makes sure we start every build with a clean directory structure.
 
-I struggled for a while picking a version of Ubuntu. On one hand, the device only has Glibc +<=2.28, which was causing a [[202603101733 Glibc Version Mismatch|Glibc Version Mismatch]] problem, so Gemini had suggested using `ubuntu:18.04`. But that prevented `docker build` from executing `apt-get update`, so I decided to statically link all the libraries instead, which allowed me to roll back (forward?) to `ubuntu:22.04`. If someone succeeds in upgrading the `glibc` library in Miyoo Mini Flip, let me know.
+I struggled for a while picking a version of Ubuntu. On one hand, the device only has `glibc` <=2.28, which was causing a Glibc Version Mismatch problem, so Gemini had suggested using `ubuntu:18.04`. But that prevented `docker build` from executing `apt-get update`, so I decided to statically link all the libraries instead, which allowed me to roll back (forward?) to `ubuntu:22.04`. If someone succeeds in upgrading the `glibc` library in Miyoo Mini Flip, let me know.
 
 Speaking of AI suggestions, Claude had suggested to use [OrbStack](https://orbstack.dev/) instead of Docker. It's supposed to be a lighter & faster alternative. I tried it. Build succeeded. But I can’t run all my tests with it, because OrbStack doesn’t support emulating other architectures. Thus, I decided to stick with Docker, whose "BuildKit" feature (`docker buildx`) gives me emulation. Remind me to give it another chance when OrbStack adds emulation support.
 
