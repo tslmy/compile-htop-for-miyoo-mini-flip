@@ -1,0 +1,25 @@
+FROM ubuntu:22.04
+# Install cross-compilation tools and dependencies
+RUN apt-get update && \
+   DEBIAN_FRONTEND=noninteractive apt-get install -y \
+   gcc-arm-linux-gnueabihf \
+   g++-arm-linux-gnueabihf \
+   binutils-arm-linux-gnueabihf \
+   build-essential \
+   autoconf \
+   automake \
+   libtool \
+   pkg-config \
+   file \
+   && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+# Copy htop source
+COPY htop-3.3.0 /build/htop-3.3.0
+# Copy our compiled ncurses
+COPY output-ncurses /build/ncurses-arm
+# Copy pkg-config file for ncurses
+COPY ncursesw.pc /build/ncurses-arm/lib/pkgconfig/ncursesw.pc
+# Copy build script
+COPY build-htop.sh /build/build-htop.sh
+RUN chmod +x /build/build-htop.sh
+CMD ["/build/build-htop.sh"]

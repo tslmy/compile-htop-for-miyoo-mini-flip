@@ -1,0 +1,12 @@
+prefix=/build/ncurses-arm
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+include_dir=${prefix}/include/ncursesw
+Name: ncursesw
+Description: ncurses 6.4 library (wide character)
+Version: 6.4
+Requires:
+Libs: -L${libdir} -lncursesw
+Libs.private:
+Cflags: -I${includedir} -I${include_dir}

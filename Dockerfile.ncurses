@@ -1,0 +1,16 @@
+FROM ubuntu:22.04
+# Install cross-compilation tools
+RUN apt-get update && \
+   DEBIAN_FRONTEND=noninteractive apt-get install -y \
+   gcc-arm-linux-gnueabihf \
+   g++-arm-linux-gnueabihf \
+   binutils-arm-linux-gnueabihf \
+   build-essential \
+   && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+# Copy ncurses source
+COPY ncurses-6.4 /build/ncurses-6.4
+# Copy build script
+COPY build-ncurses.sh /build/build.sh
+RUN chmod +x /build/build.sh
+CMD ["/build/build.sh"]
