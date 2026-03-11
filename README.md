@@ -1,5 +1,7 @@
 I bought a [retro gaming handheld](https://lomiyoo.com/products/miyoo-mini-flip). It runs `arm-linux-gnueabihf`, or "Linux on a 32-bit ARM CPU with hard-float (HF) hardware acceleration". Last year, I had fun [porting `htop` to my iPod touch 4](https://github.com/htop-dev/htop/pull/1828), so I entertained the idea of doing it for this little device, too.
 
+<img width="1220" height="797" alt="image" src="https://github.com/user-attachments/assets/1124079b-1b61-4b27-b50e-4e3a22063e6e" />
+
 The handheld comes with a minimal Linux system. It already includes the good-ol' `top` program. The major challenge I see is to compile `ncurses` for it. Since there are two pieces in the puzzle, I'll first describe the generic mechanism I cross-compile them with, and then go into the details.
 
 # Toolchain
